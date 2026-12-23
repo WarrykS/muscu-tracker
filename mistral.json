@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "kind": "app",
-  "name": "github__WarrykS__muscu-tracker",
+  "name": "muscu-tracker",
   "deployment": {
     "organizationId": "20c9205b-e514-4e01-bb56-b767827c9474",
     "workspaceId": "c9e90113-8d58-46e0-8648-77380b5bd5ac"
