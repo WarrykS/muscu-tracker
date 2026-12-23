@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { HealthData, HealthResponses, MuscuCreatePushSubscriptionData, MuscuCreatePushSubscriptionErrors, MuscuCreatePushSubscriptionResponses, MuscuCreateSessionData, MuscuCreateSessionErrors, MuscuCreateSessionResponses, MuscuCreateSetData, MuscuCreateSetErrors, MuscuCreateSetResponses, MuscuDeletePushSubscriptionData, MuscuDeletePushSubscriptionErrors, MuscuDeletePushSubscriptionResponses, MuscuDeleteSetData, MuscuDeleteSetErrors, MuscuDeleteSetResponses, MuscuExportGoogleDriveData, MuscuExportGoogleDriveErrors, MuscuExportGoogleDriveResponses, MuscuGenerateSessionData, MuscuGenerateSessionErrors, MuscuGenerateSessionResponses, MuscuGetProfileData, MuscuGetProfileResponses, MuscuGetPushPublicKeyData, MuscuGetPushPublicKeyResponses, MuscuGetSessionData, MuscuGetSessionErrors, MuscuGetSessionResponses, MuscuGetStatsData, MuscuGetStatsResponses, MuscuListSessionsData, MuscuListSessionsResponses, MuscuPutProfileData, MuscuPutProfileErrors, MuscuPutProfileResponses, MuscuUpdateSetData, MuscuUpdateSetErrors, MuscuUpdateSetResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -25,3 +25,122 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * Export Google Drive
+ */
+export const muscuExportGoogleDrive = <ThrowOnError extends boolean = false>(options: Options<MuscuExportGoogleDriveData, ThrowOnError>): RequestResult<MuscuExportGoogleDriveResponses, MuscuExportGoogleDriveErrors, ThrowOnError> => (options.client ?? client).post<MuscuExportGoogleDriveResponses, MuscuExportGoogleDriveErrors, ThrowOnError>({
+    url: '/api/muscu/exports/google-drive',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Profile
+ */
+export const muscuGetProfile = <ThrowOnError extends boolean = false>(options?: Options<MuscuGetProfileData, ThrowOnError>): RequestResult<MuscuGetProfileResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MuscuGetProfileResponses, unknown, ThrowOnError>({ url: '/api/muscu/profile', ...options });
+
+/**
+ * Put Profile
+ */
+export const muscuPutProfile = <ThrowOnError extends boolean = false>(options: Options<MuscuPutProfileData, ThrowOnError>): RequestResult<MuscuPutProfileResponses, MuscuPutProfileErrors, ThrowOnError> => (options.client ?? client).put<MuscuPutProfileResponses, MuscuPutProfileErrors, ThrowOnError>({
+    url: '/api/muscu/profile',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Push Public Key
+ */
+export const muscuGetPushPublicKey = <ThrowOnError extends boolean = false>(options?: Options<MuscuGetPushPublicKeyData, ThrowOnError>): RequestResult<MuscuGetPushPublicKeyResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MuscuGetPushPublicKeyResponses, unknown, ThrowOnError>({ url: '/api/muscu/push/public-key', ...options });
+
+/**
+ * Create Push Subscription
+ */
+export const muscuCreatePushSubscription = <ThrowOnError extends boolean = false>(options: Options<MuscuCreatePushSubscriptionData, ThrowOnError>): RequestResult<MuscuCreatePushSubscriptionResponses, MuscuCreatePushSubscriptionErrors, ThrowOnError> => (options.client ?? client).post<MuscuCreatePushSubscriptionResponses, MuscuCreatePushSubscriptionErrors, ThrowOnError>({
+    url: '/api/muscu/push/subscriptions',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Push Subscription
+ */
+export const muscuDeletePushSubscription = <ThrowOnError extends boolean = false>(options: Options<MuscuDeletePushSubscriptionData, ThrowOnError>): RequestResult<MuscuDeletePushSubscriptionResponses, MuscuDeletePushSubscriptionErrors, ThrowOnError> => (options.client ?? client).delete<MuscuDeletePushSubscriptionResponses, MuscuDeletePushSubscriptionErrors, ThrowOnError>({ url: '/api/muscu/push/subscriptions/{subscription_id}', ...options });
+
+/**
+ * List Sessions
+ */
+export const muscuListSessions = <ThrowOnError extends boolean = false>(options?: Options<MuscuListSessionsData, ThrowOnError>): RequestResult<MuscuListSessionsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MuscuListSessionsResponses, unknown, ThrowOnError>({ url: '/api/muscu/sessions', ...options });
+
+/**
+ * Create Session
+ */
+export const muscuCreateSession = <ThrowOnError extends boolean = false>(options: Options<MuscuCreateSessionData, ThrowOnError>): RequestResult<MuscuCreateSessionResponses, MuscuCreateSessionErrors, ThrowOnError> => (options.client ?? client).post<MuscuCreateSessionResponses, MuscuCreateSessionErrors, ThrowOnError>({
+    url: '/api/muscu/sessions',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Generate Session
+ */
+export const muscuGenerateSession = <ThrowOnError extends boolean = false>(options: Options<MuscuGenerateSessionData, ThrowOnError>): RequestResult<MuscuGenerateSessionResponses, MuscuGenerateSessionErrors, ThrowOnError> => (options.client ?? client).post<MuscuGenerateSessionResponses, MuscuGenerateSessionErrors, ThrowOnError>({
+    url: '/api/muscu/sessions/generate',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Session
+ */
+export const muscuGetSession = <ThrowOnError extends boolean = false>(options: Options<MuscuGetSessionData, ThrowOnError>): RequestResult<MuscuGetSessionResponses, MuscuGetSessionErrors, ThrowOnError> => (options.client ?? client).get<MuscuGetSessionResponses, MuscuGetSessionErrors, ThrowOnError>({ url: '/api/muscu/sessions/{session_id}', ...options });
+
+/**
+ * Create Set
+ */
+export const muscuCreateSet = <ThrowOnError extends boolean = false>(options: Options<MuscuCreateSetData, ThrowOnError>): RequestResult<MuscuCreateSetResponses, MuscuCreateSetErrors, ThrowOnError> => (options.client ?? client).post<MuscuCreateSetResponses, MuscuCreateSetErrors, ThrowOnError>({
+    url: '/api/muscu/sessions/{session_id}/exercises/{exercise_id}/sets',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Set
+ */
+export const muscuDeleteSet = <ThrowOnError extends boolean = false>(options: Options<MuscuDeleteSetData, ThrowOnError>): RequestResult<MuscuDeleteSetResponses, MuscuDeleteSetErrors, ThrowOnError> => (options.client ?? client).delete<MuscuDeleteSetResponses, MuscuDeleteSetErrors, ThrowOnError>({ url: '/api/muscu/sets/{set_id}', ...options });
+
+/**
+ * Update Set
+ */
+export const muscuUpdateSet = <ThrowOnError extends boolean = false>(options: Options<MuscuUpdateSetData, ThrowOnError>): RequestResult<MuscuUpdateSetResponses, MuscuUpdateSetErrors, ThrowOnError> => (options.client ?? client).patch<MuscuUpdateSetResponses, MuscuUpdateSetErrors, ThrowOnError>({
+    url: '/api/muscu/sets/{set_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Stats
+ */
+export const muscuGetStats = <ThrowOnError extends boolean = false>(options?: Options<MuscuGetStatsData, ThrowOnError>): RequestResult<MuscuGetStatsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MuscuGetStatsResponses, unknown, ThrowOnError>({ url: '/api/muscu/stats', ...options });

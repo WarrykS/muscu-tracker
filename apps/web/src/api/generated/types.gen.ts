@@ -19,6 +19,146 @@ export type DependencyStatus = {
 };
 
 /**
+ * ExerciseIn
+ */
+export type ExerciseIn = {
+    /**
+     * Muscle Group
+     */
+    muscle_group?: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Notes
+     */
+    notes?: string | null;
+    /**
+     * Rest Seconds
+     */
+    rest_seconds?: number;
+    /**
+     * Target Reps
+     */
+    target_reps?: number;
+    /**
+     * Target Sets
+     */
+    target_sets?: number;
+    /**
+     * Target Weight
+     */
+    target_weight?: number | null;
+};
+
+/**
+ * ExerciseOut
+ */
+export type ExerciseOut = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Muscle Group
+     */
+    muscle_group?: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Notes
+     */
+    notes?: string | null;
+    /**
+     * Rest Seconds
+     */
+    rest_seconds?: number;
+    /**
+     * Session Id
+     */
+    session_id: number;
+    /**
+     * Sets
+     */
+    sets?: Array<SetOut>;
+    /**
+     * Target Reps
+     */
+    target_reps?: number;
+    /**
+     * Target Sets
+     */
+    target_sets?: number;
+    /**
+     * Target Weight
+     */
+    target_weight?: number | null;
+};
+
+/**
+ * ExportIn
+ */
+export type ExportIn = {
+    /**
+     * Session Id
+     */
+    session_id: number;
+};
+
+/**
+ * ExportOut
+ */
+export type ExportOut = {
+    /**
+     * Execution Id
+     */
+    execution_id: string;
+    /**
+     * Status
+     */
+    status?: string;
+};
+
+/**
+ * GeneratedSession
+ */
+export type GeneratedSession = {
+    /**
+     * Exercises
+     */
+    exercises: Array<ExerciseIn>;
+    /**
+     * Goal
+     */
+    goal?: string;
+    /**
+     * Safety Note
+     */
+    safety_note?: string;
+    /**
+     * Scheduled For
+     */
+    scheduled_for?: string | null;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
+};
+
+/**
  * HealthResponse
  */
 export type HealthResponse = {
@@ -38,6 +178,327 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * ProfileIn
+ */
+export type ProfileIn = {
+    /**
+     * Constraints
+     */
+    constraints?: string;
+    /**
+     * Equipment
+     */
+    equipment?: Array<string>;
+    /**
+     * Goal
+     */
+    goal?: string;
+    /**
+     * Level
+     */
+    level?: 'debutant' | 'intermediaire' | 'avance';
+    /**
+     * Reminder Enabled
+     */
+    reminder_enabled?: boolean;
+    /**
+     * Sessions Per Week
+     */
+    sessions_per_week?: number;
+    /**
+     * Timezone
+     */
+    timezone?: string;
+};
+
+/**
+ * PushKeys
+ */
+export type PushKeys = {
+    /**
+     * Auth
+     */
+    auth: string;
+    /**
+     * P256Dh
+     */
+    p256dh: string;
+};
+
+/**
+ * PushPublicKeyOut
+ */
+export type PushPublicKeyOut = {
+    /**
+     * Public Key
+     */
+    public_key: string;
+};
+
+/**
+ * PushSubscriptionIn
+ */
+export type PushSubscriptionIn = {
+    /**
+     * Endpoint
+     */
+    endpoint: string;
+    keys: PushKeys;
+    /**
+     * User Agent
+     */
+    user_agent?: string | null;
+};
+
+/**
+ * RecordOut
+ */
+export type RecordOut = {
+    /**
+     * Completed At
+     */
+    completed_at: string;
+    /**
+     * Exercise Name
+     */
+    exercise_name: string;
+    /**
+     * Reps
+     */
+    reps: number;
+    /**
+     * Set Number
+     */
+    set_number: number;
+    /**
+     * Weight
+     */
+    weight: number;
+};
+
+/**
+ * SessionDetailOut
+ */
+export type SessionDetailOut = {
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Drive Exported At
+     */
+    drive_exported_at?: string | null;
+    /**
+     * Drive File Id
+     */
+    drive_file_id?: string | null;
+    /**
+     * Exercises
+     */
+    exercises?: Array<ExerciseOut>;
+    /**
+     * Goal
+     */
+    goal?: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Scheduled For
+     */
+    scheduled_for?: string | null;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * SessionIn
+ */
+export type SessionIn = {
+    /**
+     * Exercises
+     */
+    exercises: Array<ExerciseIn>;
+    /**
+     * Goal
+     */
+    goal?: string;
+    /**
+     * Scheduled For
+     */
+    scheduled_for?: string | null;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * SetHistoryOut
+ */
+export type SetHistoryOut = {
+    /**
+     * Completed At
+     */
+    completed_at: string;
+    /**
+     * Exercise Name
+     */
+    exercise_name: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Reps
+     */
+    reps: number;
+    /**
+     * Session Title
+     */
+    session_title: string;
+    /**
+     * Set Number
+     */
+    set_number: number;
+    /**
+     * Weight
+     */
+    weight: number;
+};
+
+/**
+ * SetIn
+ */
+export type SetIn = {
+    /**
+     * Completed At
+     */
+    completed_at?: string | null;
+    /**
+     * Reps
+     */
+    reps: number;
+    /**
+     * Set Number
+     */
+    set_number: number;
+    /**
+     * Weight
+     */
+    weight: number;
+};
+
+/**
+ * SetOut
+ */
+export type SetOut = {
+    /**
+     * Completed At
+     */
+    completed_at: string;
+    /**
+     * Exercise Id
+     */
+    exercise_id: number;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Reps
+     */
+    reps: number;
+    /**
+     * Set Number
+     */
+    set_number: number;
+    /**
+     * Weight
+     */
+    weight: number;
+};
+
+/**
+ * SetPatch
+ */
+export type SetPatch = {
+    /**
+     * Completed At
+     */
+    completed_at?: string | null;
+    /**
+     * Reps
+     */
+    reps?: number | null;
+    /**
+     * Set Number
+     */
+    set_number?: number | null;
+    /**
+     * Weight
+     */
+    weight?: number | null;
+};
+
+/**
+ * StatsOut
+ */
+export type StatsOut = {
+    /**
+     * Recent Sets
+     */
+    recent_sets: Array<SetHistoryOut>;
+    /**
+     * Records
+     */
+    records: Array<RecordOut>;
+    /**
+     * Total Sessions
+     */
+    total_sessions: number;
+    /**
+     * Total Sets
+     */
+    total_sets: number;
+    /**
+     * Total Volume
+     */
+    total_volume: number;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +514,352 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type MuscuExportGoogleDriveData = {
+    body: ExportIn;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/exports/google-drive';
+};
+
+export type MuscuExportGoogleDriveErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuExportGoogleDriveError = MuscuExportGoogleDriveErrors[keyof MuscuExportGoogleDriveErrors];
+
+export type MuscuExportGoogleDriveResponses = {
+    /**
+     * Successful Response
+     */
+    200: ExportOut;
+};
+
+export type MuscuExportGoogleDriveResponse = MuscuExportGoogleDriveResponses[keyof MuscuExportGoogleDriveResponses];
+
+export type MuscuGetProfileData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/profile';
+};
+
+export type MuscuGetProfileResponses = {
+    /**
+     * Successful Response
+     */
+    200: ProfileIn;
+};
+
+export type MuscuGetProfileResponse = MuscuGetProfileResponses[keyof MuscuGetProfileResponses];
+
+export type MuscuPutProfileData = {
+    body: ProfileIn;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/profile';
+};
+
+export type MuscuPutProfileErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuPutProfileError = MuscuPutProfileErrors[keyof MuscuPutProfileErrors];
+
+export type MuscuPutProfileResponses = {
+    /**
+     * Successful Response
+     */
+    200: ProfileIn;
+};
+
+export type MuscuPutProfileResponse = MuscuPutProfileResponses[keyof MuscuPutProfileResponses];
+
+export type MuscuGetPushPublicKeyData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/push/public-key';
+};
+
+export type MuscuGetPushPublicKeyResponses = {
+    /**
+     * Successful Response
+     */
+    200: PushPublicKeyOut;
+};
+
+export type MuscuGetPushPublicKeyResponse = MuscuGetPushPublicKeyResponses[keyof MuscuGetPushPublicKeyResponses];
+
+export type MuscuCreatePushSubscriptionData = {
+    body: PushSubscriptionIn;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/push/subscriptions';
+};
+
+export type MuscuCreatePushSubscriptionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuCreatePushSubscriptionError = MuscuCreatePushSubscriptionErrors[keyof MuscuCreatePushSubscriptionErrors];
+
+export type MuscuCreatePushSubscriptionResponses = {
+    /**
+     * Response Muscu Create Push Subscription
+     *
+     * Successful Response
+     */
+    201: {
+        [key: string]: number;
+    };
+};
+
+export type MuscuCreatePushSubscriptionResponse = MuscuCreatePushSubscriptionResponses[keyof MuscuCreatePushSubscriptionResponses];
+
+export type MuscuDeletePushSubscriptionData = {
+    body?: never;
+    path: {
+        /**
+         * Subscription Id
+         */
+        subscription_id: number;
+    };
+    query?: never;
+    url: '/api/muscu/push/subscriptions/{subscription_id}';
+};
+
+export type MuscuDeletePushSubscriptionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuDeletePushSubscriptionError = MuscuDeletePushSubscriptionErrors[keyof MuscuDeletePushSubscriptionErrors];
+
+export type MuscuDeletePushSubscriptionResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type MuscuDeletePushSubscriptionResponse = MuscuDeletePushSubscriptionResponses[keyof MuscuDeletePushSubscriptionResponses];
+
+export type MuscuListSessionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/sessions';
+};
+
+export type MuscuListSessionsResponses = {
+    /**
+     * Response Muscu List Sessions
+     *
+     * Successful Response
+     */
+    200: Array<SessionDetailOut>;
+};
+
+export type MuscuListSessionsResponse = MuscuListSessionsResponses[keyof MuscuListSessionsResponses];
+
+export type MuscuCreateSessionData = {
+    body: SessionIn;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/sessions';
+};
+
+export type MuscuCreateSessionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuCreateSessionError = MuscuCreateSessionErrors[keyof MuscuCreateSessionErrors];
+
+export type MuscuCreateSessionResponses = {
+    /**
+     * Successful Response
+     */
+    201: SessionDetailOut;
+};
+
+export type MuscuCreateSessionResponse = MuscuCreateSessionResponses[keyof MuscuCreateSessionResponses];
+
+export type MuscuGenerateSessionData = {
+    body: ProfileIn;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/sessions/generate';
+};
+
+export type MuscuGenerateSessionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuGenerateSessionError = MuscuGenerateSessionErrors[keyof MuscuGenerateSessionErrors];
+
+export type MuscuGenerateSessionResponses = {
+    /**
+     * Successful Response
+     */
+    200: GeneratedSession;
+};
+
+export type MuscuGenerateSessionResponse = MuscuGenerateSessionResponses[keyof MuscuGenerateSessionResponses];
+
+export type MuscuGetSessionData = {
+    body?: never;
+    path: {
+        /**
+         * Session Id
+         */
+        session_id: number;
+    };
+    query?: never;
+    url: '/api/muscu/sessions/{session_id}';
+};
+
+export type MuscuGetSessionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuGetSessionError = MuscuGetSessionErrors[keyof MuscuGetSessionErrors];
+
+export type MuscuGetSessionResponses = {
+    /**
+     * Successful Response
+     */
+    200: SessionDetailOut;
+};
+
+export type MuscuGetSessionResponse = MuscuGetSessionResponses[keyof MuscuGetSessionResponses];
+
+export type MuscuCreateSetData = {
+    body: SetIn;
+    path: {
+        /**
+         * Session Id
+         */
+        session_id: number;
+        /**
+         * Exercise Id
+         */
+        exercise_id: number;
+    };
+    query?: never;
+    url: '/api/muscu/sessions/{session_id}/exercises/{exercise_id}/sets';
+};
+
+export type MuscuCreateSetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuCreateSetError = MuscuCreateSetErrors[keyof MuscuCreateSetErrors];
+
+export type MuscuCreateSetResponses = {
+    /**
+     * Successful Response
+     */
+    201: SetOut;
+};
+
+export type MuscuCreateSetResponse = MuscuCreateSetResponses[keyof MuscuCreateSetResponses];
+
+export type MuscuDeleteSetData = {
+    body?: never;
+    path: {
+        /**
+         * Set Id
+         */
+        set_id: number;
+    };
+    query?: never;
+    url: '/api/muscu/sets/{set_id}';
+};
+
+export type MuscuDeleteSetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuDeleteSetError = MuscuDeleteSetErrors[keyof MuscuDeleteSetErrors];
+
+export type MuscuDeleteSetResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type MuscuDeleteSetResponse = MuscuDeleteSetResponses[keyof MuscuDeleteSetResponses];
+
+export type MuscuUpdateSetData = {
+    body: SetPatch;
+    path: {
+        /**
+         * Set Id
+         */
+        set_id: number;
+    };
+    query?: never;
+    url: '/api/muscu/sets/{set_id}';
+};
+
+export type MuscuUpdateSetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MuscuUpdateSetError = MuscuUpdateSetErrors[keyof MuscuUpdateSetErrors];
+
+export type MuscuUpdateSetResponses = {
+    /**
+     * Successful Response
+     */
+    200: SetOut;
+};
+
+export type MuscuUpdateSetResponse = MuscuUpdateSetResponses[keyof MuscuUpdateSetResponses];
+
+export type MuscuGetStatsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/muscu/stats';
+};
+
+export type MuscuGetStatsResponses = {
+    /**
+     * Successful Response
+     */
+    200: StatsOut;
+};
+
+export type MuscuGetStatsResponse = MuscuGetStatsResponses[keyof MuscuGetStatsResponses];

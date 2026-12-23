@@ -4,7 +4,10 @@ version = "0.1.0"
 requires-python = ">=3.12,<3.15"
 dependencies = [
     "utils",
+    "db",
     "env",
+    "muscu",
+    "pywebpush>=2.0",
     "mistralai>=3.6.0",
     "mistralai-workflows[mistralai]>=4.0.2,<5.0.0",
     "pydantic>=2.14.1",
@@ -26,6 +29,7 @@ dev = [
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
     "ty>=0.0.86",
+    "aiosqlite>=0.20",
 ]
 
 [build-system]
@@ -37,7 +41,9 @@ module-name = "worker"
 
 [tool.uv.sources]
 utils = { workspace = true }
+db = { workspace = true }
 env = { workspace = true }
+muscu = { workspace = true }
 
 # Unlike `agent` and `mcp`, no `[tool.ty.src] exclude` for the workflows other capabilities vendor
 # into `src/worker/`: without `code-quality`, this is the only type check they get.
